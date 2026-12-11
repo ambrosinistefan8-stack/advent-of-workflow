@@ -1,0 +1,8 @@
+test_budget_exhaustion_preserves_an_alert_and_uses_no_timer (test_workflow.ReindeerMonitorTests.test_budget_exhaustion_preserves_an_alert_and_uses_no_timer) ... ok
+test_flight_readiness_wins_over_budget_and_thresholds_are_strict (test_workflow.ReindeerMonitorTests.test_flight_readiness_wins_over_budget_and_thresholds_are_strict) ... ok
+test_four_distinct_generations_carry_both_alerts (test_workflow.ReindeerMonitorTests.test_four_distinct_generations_carry_both_alerts) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

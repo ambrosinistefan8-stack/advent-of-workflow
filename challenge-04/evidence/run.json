@@ -1,0 +1,9 @@
+{
+  "instanceId": "reindeer-telemetry-monitor-8b9cbfaec1",
+  "workflow": "reindeer-telemetry-monitor",
+  "status": "COMPLETED",
+  "lastUpdatedAt": "2026-12-11T22:08:22.427981319Z",
+  "dashboardEvents": 6,
+  "dashboardImage": "event-history.png",
+  "workflowOutput": "workflow-output.json"
+}

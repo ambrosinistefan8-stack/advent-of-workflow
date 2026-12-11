@@ -1,0 +1,8 @@
+test_chain (test_workflow.TestDistrictRelay.test_chain) ... ok
+test_load_boundaries (test_workflow.TestDistrictRelay.test_load_boundaries) ... ok
+test_parent_totals_use_child_results (test_workflow.TestDistrictRelay.test_parent_totals_use_child_results) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

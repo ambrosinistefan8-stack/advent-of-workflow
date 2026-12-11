@@ -1,0 +1,9 @@
+{
+  "instanceId": "crate-manufacturing-d501767e6e",
+  "workflow": "crate-manufacturing",
+  "status": "COMPLETED",
+  "lastUpdatedAt": "2026-12-11T22:08:16.378713583Z",
+  "dashboardEvents": 16,
+  "dashboardImage": "event-history.png",
+  "workflowOutput": "workflow-output.json"
+}

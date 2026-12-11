@@ -1,0 +1,9 @@
+test_chains_the_result_of_each_activity (test_workflow.LetterPipelineTest.test_chains_the_result_of_each_activity) ... ok
+test_extracts_unique_keywords_in_catalogue_order (test_workflow.LetterPipelineTest.test_extracts_unique_keywords_in_catalogue_order) ... ok
+test_gift_threshold_and_letter_digits (test_workflow.LetterPipelineTest.test_gift_threshold_and_letter_digits) ... ok
+test_registers_workflow_and_separate_activities (test_workflow.LetterPipelineTest.test_registers_workflow_and_separate_activities) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

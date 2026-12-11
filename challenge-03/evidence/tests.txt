@@ -1,0 +1,10 @@
+test_clear_scores_do_not_schedule_waits (test_workflow.NiceListTests.test_clear_scores_do_not_schedule_waits) ... ok
+test_durable_timer_wins_and_late_verdict_is_ignored (test_workflow.NiceListTests.test_durable_timer_wins_and_late_verdict_is_ignored) ... ok
+test_external_verdict_wins_and_timeout_is_ignored (test_workflow.NiceListTests.test_external_verdict_wins_and_timeout_is_ignored) ... ok
+test_grey_boundaries_are_inclusive (test_workflow.NiceListTests.test_grey_boundaries_are_inclusive) ... ok
+test_score_comes_from_the_deed_points (test_workflow.NiceListTests.test_score_comes_from_the_deed_points) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK

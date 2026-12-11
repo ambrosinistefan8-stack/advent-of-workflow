@@ -1,0 +1,9 @@
+{
+  "instanceId": "nice-list-terminal-cdae13bcf0",
+  "workflow": "nice-list-terminal",
+  "status": "COMPLETED",
+  "lastUpdatedAt": "2026-12-11T22:08:31.581531386Z",
+  "dashboardEvents": 10,
+  "dashboardImage": "event-history-B.png",
+  "workflowOutput": "workflow-output-B.json"
+}

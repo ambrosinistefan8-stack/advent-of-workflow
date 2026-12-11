@@ -1,0 +1,9 @@
+test_fans_out_before_waiting_and_builds_manifest (test_workflow.CrateManufacturingTest.test_fans_out_before_waiting_and_builds_manifest) ... ok
+test_manufacture_reports_defect_as_a_result (test_workflow.CrateManufacturingTest.test_manufacture_reports_defect_as_a_result) ... ok
+test_preserves_defective_input_order_when_tasks_complete_in_reverse (test_workflow.CrateManufacturingTest.test_preserves_defective_input_order_when_tasks_complete_in_reverse) ... ok
+test_registers_workflow_and_manufacture_activity (test_workflow.CrateManufacturingTest.test_registers_workflow_and_manufacture_activity) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

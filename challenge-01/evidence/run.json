@@ -1,0 +1,9 @@
+{
+  "instanceId": "letter-pipeline-e41b272034",
+  "workflow": "letter-pipeline",
+  "status": "COMPLETED",
+  "lastUpdatedAt": "2026-12-11T22:08:16.593080037Z",
+  "dashboardEvents": 12,
+  "dashboardImage": "event-history.png",
+  "workflowOutput": "workflow-output.json"
+}

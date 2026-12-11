@@ -1,0 +1,8 @@
+test_activity_persists_count_even_when_it_throws (test_workflow.WorkflowTests.test_activity_persists_count_even_when_it_throws) ... ok
+test_closed_supplier_raises_the_sdk_non_retryable_error (test_workflow.WorkflowTests.test_closed_supplier_raises_the_sdk_non_retryable_error) ... ok
+test_the_sdk_retry_policy_and_fan_out_are_declared_before_waiting (test_workflow.WorkflowTests.test_the_sdk_retry_policy_and_fan_out_are_declared_before_waiting) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
