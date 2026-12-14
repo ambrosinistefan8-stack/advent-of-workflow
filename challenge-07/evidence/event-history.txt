@@ -1,0 +1,201 @@
+36 events
+Oldest first
++0.00s
+12/14/2026 - 9:45:30 AM
+▸
+ExecutionStarted
+sleigh-bay-rollback
+#
++0.02s
+12/14/2026 - 9:45:30 AM
+OrchestratorStarted
+#
++0.03s
+12/14/2026 - 9:45:30 AM
+▸
+TaskScheduled
+reserve-stock
+#1 ↓
+#
++0.04s
+12/14/2026 - 9:45:30 AM
+▸
+TaskCompleted
+#1 ↑ 11ms
+#
++0.04s
+12/14/2026 - 9:45:30 AM
+OrchestratorStarted
+#
++0.05s
+12/14/2026 - 9:45:30 AM
+▸
+TaskScheduled
+reserve-wrapping-line
+#2 ↓
+#
++0.06s
+12/14/2026 - 9:45:30 AM
+▸
+TaskCompleted
+#2 ↑ 7ms
+#
++0.07s
+12/14/2026 - 9:45:30 AM
+OrchestratorStarted
+#
++0.07s
+12/14/2026 - 9:45:30 AM
+▸
+TaskScheduled
+reserve-sleigh-bay
+#3 ↓
+#
++0.08s
+12/14/2026 - 9:45:30 AM
+▸
+TaskCompleted
+#3 ↑ 11ms
+#
++0.09s
+12/14/2026 - 9:45:30 AM
+OrchestratorStarted
+#
++0.09s
+12/14/2026 - 9:45:30 AM
+▸
+TaskScheduled
+assign-pilot
+#4 ↓
+#
++0.10s
+12/14/2026 - 9:45:30 AM
+▸
+TaskFailed
+#4 ↑ 15ms
+#
++0.11s
+12/14/2026 - 9:45:30 AM
+OrchestratorStarted
+#
++0.11s
+12/14/2026 - 9:45:30 AM
+TimerCreated
+retry assign-pilot
+#5 ↓
+#
++1.11s
+12/14/2026 - 9:45:31 AM
+OrchestratorStarted
+#
++1.11s
+12/14/2026 - 9:45:31 AM
+TimerFired
+#5 ↑ 1.0s
+#
++1.12s
+12/14/2026 - 9:45:31 AM
+▸
+TaskScheduled
+assign-pilot
+#6 ↓
+#
++1.13s
+12/14/2026 - 9:45:31 AM
+▸
+TaskFailed
+#6 ↑ 12ms
+#
++1.14s
+12/14/2026 - 9:45:31 AM
+OrchestratorStarted
+#
++1.14s
+12/14/2026 - 9:45:31 AM
+TimerCreated
+retry assign-pilot
+#7 ↓
+#
++3.14s
+12/14/2026 - 9:45:33 AM
+OrchestratorStarted
+#
++3.14s
+12/14/2026 - 9:45:33 AM
+TimerFired
+#7 ↑ 2.0s
+#
++3.14s
+12/14/2026 - 9:45:33 AM
+▸
+TaskScheduled
+assign-pilot
+#8 ↓
+#
++3.16s
+12/14/2026 - 9:45:33 AM
+▸
+TaskFailed
+#8 ↑ 15ms
+#
++3.17s
+12/14/2026 - 9:45:33 AM
+OrchestratorStarted
+#
++3.18s
+12/14/2026 - 9:45:33 AM
+▸
+TaskScheduled
+release-sleigh-bay
+#9 ↓
+#
++3.19s
+12/14/2026 - 9:45:33 AM
+▸
+TaskCompleted
+#9 ↑ 9ms
+#
++3.19s
+12/14/2026 - 9:45:33 AM
+OrchestratorStarted
+#
++3.19s
+12/14/2026 - 9:45:33 AM
+▸
+TaskScheduled
+release-wrapping-line
+#10 ↓
+#
++3.20s
+12/14/2026 - 9:45:33 AM
+▸
+TaskCompleted
+#10 ↑ 4ms
+#
++3.20s
+12/14/2026 - 9:45:33 AM
+OrchestratorStarted
+#
++3.21s
+12/14/2026 - 9:45:33 AM
+▸
+TaskScheduled
+release-stock
+#11 ↓
+#
++3.21s
+12/14/2026 - 9:45:33 AM
+▸
+TaskCompleted
+#11 ↑ 8ms
+#
++3.22s
+12/14/2026 - 9:45:33 AM
+OrchestratorStarted
+#
++3.22s
+12/14/2026 - 9:45:33 AM
+▸
+ExecutionCompleted
+Event ID 12
+#

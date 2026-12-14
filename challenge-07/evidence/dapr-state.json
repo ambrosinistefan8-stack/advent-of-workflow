@@ -1,0 +1,11 @@
+{
+  "instanceID": "sleigh-bk-12-2070084863cd",
+  "workflowName": "sleigh-bay-rollback",
+  "createdAt": "2026-12-14T08:45:30.674538424Z",
+  "lastUpdatedAt": "2026-12-14T08:45:33.897761369Z",
+  "runtimeStatus": "COMPLETED",
+  "properties": {
+    "dapr.workflow.input": "{\"bookingId\": \"BK-12\", \"toy\": \"TRAIN\", \"quantity\": 40, \"wrappingLine\": \"WL-2\", \"sleighBay\": \"BAY-4\", \"pilot\": \"Rudolph\", \"pilotAvailable\": false}",
+    "dapr.workflow.output": "{\"bookingId\": \"BK-12\", \"status\": \"compensated\", \"failedStep\": \"assign-pilot\", \"completedSteps\": [\"reserve-stock\", \"reserve-wrapping-line\", \"reserve-sleigh-bay\"], \"compensations\": [\"release-sleigh-bay\", \"release-wrapping-line\", \"release-stock\"], \"compensationsRun\": 3}"
+  }
+}
