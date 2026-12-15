@@ -1,0 +1,54 @@
+17:32:05
+DELETE /launches/flight-541593c0b92c
+200
+17:32:05
+GET /launches/flight-541593c0b92c · COMPLETED · launched
+200
+17:32:05
+DELETE /launches/flight-74b929d83c76
+200
+17:32:04
+GET /launches/flight-74b929d83c76 · COMPLETED · launched
+200
+17:32:03
+GET /launches/flight-74b929d83c76 · RUNNING
+200
+17:32:03
+POST /launches/flight-541593c0b92c/rerun {"eventId":7}
+202
+17:32:02
+GET /launches/flight-541593c0b92c · COMPLETED · launched
+200
+17:32:01
+GET /launches/flight-541593c0b92c · RUNNING · awaiting go-no-go
+200
+17:32:01
+POST /launches/flight-541593c0b92c/go-no-go {"decision":"go"}
+202
+17:32:01
+GET /launches/flight-541593c0b92c · RUNNING · awaiting go-no-go
+200
+17:31:31
+GET /launches/flight-541593c0b92c · RUNNING · hold before warm-engines
+200
+17:31:02
+GET /launches/flight-541593c0b92c · RUNNING · hold before align-gyros
+200
+17:31:02
+POST /launches/flight-541593c0b92c/resume
+202
+17:31:02
+GET /launches/flight-541593c0b92c · SUSPENDED · hold before align-gyros
+200
+17:31:02
+POST /launches/flight-541593c0b92c/pause
+202
+17:31:00
+GET /launches/flight-541593c0b92c · RUNNING · hold before align-gyros
+200
+17:31:00
+POST /launches {"missionId":"XMAS-26","stages":["fuel","align-gyros","warm-engines"],"holdSeconds":30}
+202
+17:30:59
+GET /healthz
+200

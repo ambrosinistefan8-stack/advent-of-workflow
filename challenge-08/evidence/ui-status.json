@@ -1,0 +1,63 @@
+{
+  "instanceId": "flight-541593c0b92c",
+  "runtimeStatus": "COMPLETED",
+  "progress": "launched",
+  "output": {
+    "missionId": "XMAS-26",
+    "status": "launched",
+    "stagesCompleted": 4,
+    "stages": [
+      {
+        "stage": "fuel",
+        "status": "complete"
+      },
+      {
+        "stage": "align-gyros",
+        "status": "complete"
+      },
+      {
+        "stage": "warm-engines",
+        "status": "complete"
+      },
+      {
+        "stage": "ignite",
+        "status": "complete"
+      }
+    ]
+  },
+  "rerunPoints": [
+    {
+      "eventId": 1,
+      "kind": "childWorkflowInstanceCreated",
+      "stage": "fuel"
+    },
+    {
+      "eventId": 2,
+      "kind": "timerCreated"
+    },
+    {
+      "eventId": 3,
+      "kind": "childWorkflowInstanceCreated",
+      "stage": "align-gyros"
+    },
+    {
+      "eventId": 4,
+      "kind": "timerCreated"
+    },
+    {
+      "eventId": 5,
+      "kind": "childWorkflowInstanceCreated",
+      "stage": "warm-engines"
+    },
+    {
+      "eventId": 6,
+      "kind": "timerCreated",
+      "waitFor": "go-no-go"
+    },
+    {
+      "eventId": 7,
+      "kind": "childWorkflowInstanceCreated",
+      "stage": "ignite"
+    }
+  ]
+}

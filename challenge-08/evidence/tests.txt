@@ -1,0 +1,10 @@
+test_bad_inputs (test_workflow.Endpoints.test_bad_inputs) ... ok
+test_bad_rerun_point (test_workflow.Endpoints.test_bad_rerun_point) ... ok
+test_immediate_acceptance (test_workflow.Endpoints.test_immediate_acceptance) ... ok
+test_go (test_workflow.Sequence.test_go) ... ok
+test_no_go (test_workflow.Sequence.test_no_go) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK

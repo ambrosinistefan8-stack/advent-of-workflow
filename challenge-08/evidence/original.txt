@@ -1,0 +1,151 @@
+
+28 events
+Oldest first
++0.00s
+12/15/2026 - 5:31:07 PM
+▸
+ExecutionStarted
+launch-sequence
+#
++0.00s
+12/15/2026 - 5:31:07 PM
+OrchestratorStarted
+#
++0.01s
+12/15/2026 - 5:31:07 PM
+SubOrchestrationCreated
+mission-stage
+flight-7d1f239ad307:0001
+#1 ↓
+#
++0.01s
+12/15/2026 - 5:31:07 PM
+▸
+SubOrchestrationCompleted
+#1 ↑ 6ms
+#
++0.01s
+12/15/2026 - 5:31:07 PM
+OrchestratorStarted
+#
++0.01s
+12/15/2026 - 5:31:07 PM
+TimerCreated
+fires at 12/15/2026 - 5:31:37 PM
+#2 ↓
+#
++1.03s
+12/15/2026 - 5:31:08 PM
+ExecutionSuspended
+#
++1.03s
+12/15/2026 - 5:31:08 PM
+OrchestratorStarted
+#
++3.12s
+12/15/2026 - 5:31:10 PM
+ExecutionResumed
+#
++3.13s
+12/15/2026 - 5:31:10 PM
+OrchestratorStarted
+#
++30.02s
+12/15/2026 - 5:31:37 PM
+OrchestratorStarted
+#
++30.02s
+12/15/2026 - 5:31:37 PM
+TimerFired
+#2 ↑ 30s
+#
++30.02s
+12/15/2026 - 5:31:37 PM
+SubOrchestrationCreated
+mission-stage
+flight-7d1f239ad307:0003
+#3 ↓
+#
++30.02s
+12/15/2026 - 5:31:37 PM
+▸
+SubOrchestrationCompleted
+#3 ↑ 8ms
+#
++30.03s
+12/15/2026 - 5:31:37 PM
+OrchestratorStarted
+#
++30.03s
+12/15/2026 - 5:31:37 PM
+TimerCreated
+fires at 12/15/2026 - 5:32:07 PM
+#4 ↓
+#
++1m0.03s
+12/15/2026 - 5:32:07 PM
+OrchestratorStarted
+#
++1m0.03s
+12/15/2026 - 5:32:07 PM
+TimerFired
+#4 ↑ 30s
+#
++1m0.03s
+12/15/2026 - 5:32:07 PM
+SubOrchestrationCreated
+mission-stage
+flight-7d1f239ad307:0005
+#5 ↓
+#
++1m0.04s
+12/15/2026 - 5:32:07 PM
+▸
+SubOrchestrationCompleted
+#5 ↑ 6ms
+#
++1m0.04s
+12/15/2026 - 5:32:07 PM
+OrchestratorStarted
+#
++1m0.05s
+12/15/2026 - 5:32:07 PM
+TimerCreated
+wait for event go-no-go · no timeout
+#6 ↓
+#
++1m0.82s
+12/15/2026 - 5:32:08 PM
+▸
+EventRaised
+go-no-go
+#6 ↑ 778ms
+#
++1m0.83s
+12/15/2026 - 5:32:08 PM
+OrchestratorStarted
+#
++1m0.83s
+12/15/2026 - 5:32:08 PM
+SubOrchestrationCreated
+mission-stage
+flight-7d1f239ad307:0007
+#7 ↓
+#
++1m0.84s
+12/15/2026 - 5:32:08 PM
+▸
+SubOrchestrationCompleted
+#7 ↑ 8ms
+#
++1m0.84s
+12/15/2026 - 5:32:08 PM
+OrchestratorStarted
+#
++1m0.84s
+12/15/2026 - 5:32:08 PM
+▸
+ExecutionCompleted
+Event ID 8
+#
+

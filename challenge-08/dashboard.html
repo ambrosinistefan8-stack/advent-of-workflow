@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission Control · Dapr Workflow</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#303342;--light:#aeb6cf;--lime:#72ead0;--violet:#c0abff}
+body{margin:0;background:radial-gradient(ellipse at 25% 0%,#17192b,#0b0d14 65%);color:#f3f4ff;min-height:100vh;font:16px/1.5 system-ui,sans-serif}
+main{width:94%;max-width:1260px;margin:auto;padding:23px 0 42px}
+header,.flex,.bar,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:17px;border-bottom:1px solid var(--line);margin-bottom:27px}
+.brand{font-weight:650;display:flex;align-items:center;gap:12px;font-size:17px}
+svg{color:var(--violet)}small,label,.meta{font:600 12px/1.5 ui-monospace,monospace;color:var(--light);text-transform:uppercase;letter-spacing:.09em}
+small{font-size:13px;letter-spacing:.055em}
+h1{font-size:clamp(29px,4vw,46px);font-weight:550;letter-spacing:-.045em;line-height:1.1;margin:5px 0}
+h2{font-size:19px;font-weight:570;margin:0;letter-spacing:-.02em}
+p{margin:6px 0;color:var(--light);font-size:14px}
+button,select{font:550 15px/1.3 system-ui,sans-serif;background:#222635;color:inherit;border:1px solid #3a4053;border-radius:9px;padding:11px 15px;cursor:pointer;min-height:43px}
+button:hover:enabled,select:hover:enabled{border-color:#dbd4fc}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+#start{background:#c1a9ff;color:#180f2e;padding:14px 25px;font-size:16px;font-weight:700}
+#go{color:var(--lime)}#stop,#purge{color:#ffb2b9}
+#health{color:var(--violet)}#health.ok,.good{color:var(--lime)}
+#notice{color:#ffc497;overflow-wrap:anywhere}
+#notice:not(:empty){margin:12px 0}
+.layout{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;margin:22px 0 18px}
+section{background:#141722;border:1px solid var(--line);border-radius:17px;min-width:0;overflow:hidden}
+#scene{background:radial-gradient(ellipse at 33% 54%,#292049,#131627 60%,#131620);display:flex;flex-direction:column}
+.bar{padding:16px 22px;border-bottom:1px solid var(--line)}
+#plot{position:relative;flex:1;min-height:350px}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+canvas:active{cursor:grabbing}
+#foot{padding:10px 22px 16px}
+#rot{width:105px;accent-color:#a380ff}
+#panel{padding:21px 23px}
+#state{font-size:26px;line-height:1.3;margin:16px 0 4px;font-weight:550;color:var(--violet);letter-spacing:-.025em}
+#state.good{color:var(--lime)}
+#instances{width:100%;font:14px monospace;margin-top:9px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0 12px}
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin:7px 0 13px}
+#points{min-width:0;width:100%;font-size:14px;text-overflow:ellipsis}
+#log{max-height:220px;overflow:auto}
+.row{display:flex;align-items:baseline;gap:13px;padding:10px 22px;border-top:1px solid var(--line);font:14px/1.5 monospace;overflow-wrap:anywhere}
+.row:first-child{border:none}.row time{color:var(--light)}.row span{flex:1}.row b{color:var(--violet)}.row b.bad{color:#fdaea7}
+pre{margin:0;padding:16px 22px;overflow:auto;color:#d8deff;font-size:14px}
+summary{cursor:pointer;padding:12px 22px;border-top:1px solid var(--line)}
+#foot span{display:flex;gap:9px;align-items:center}
+@media(max-width:900px){.layout{grid-template-columns:1fr}#plot{min-height:320px}.bar,#panel{padding:15px}.row{font-size:12px;gap:8px;padding:10px}.meta,label{font-size:11px}}
+@media(max-width:515px){header small{font-size:11px}.brand{font-size:15px}.bar{gap:5px}#plot{min-height:290px}#start{width:100%}button{padding:11px 8px}#rot{width:95px}}
+</style>
+<main>
+<header>
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 9 16 2l14 7-14 7z" fill="#9173e755"/><path d="m2 16 14 7 14-7M2 23l14 7 14-7"/></svg>Dapr Workflow</div>
+<small id="health">Connecting</small>
+</header>
+<div class="flex"><div><div class="meta">Advent of Workflow · Challenge 08</div><h1>Mission Control</h1>
+<p>Simulation only · XMAS-26 · 30 seconds between stages</p></div><button id="start">Start sequence</button></div>
+<div id="notice" role="alert"></div>
+<div class="layout">
+<section id="scene">
+<div class="bar"><h2>Stage sequence</h2><small id="legend">Plan</small></div>
+<div id="plot"><canvas id="stack" role="img" aria-label="Workflow sequence"></canvas></div>
+<div id="foot" class="flex"><small>Durable workflow</small><span><label for="rot">View</label><input type="range" id="rot" min="-80" max="80" value="0"></span></div>
+</section>
+<section id="panel">
+<label for="instances">Workflow instance</label>
+<select id="instances"><option value="">No sequence started</option></select>
+<div id="state" aria-live="polite">Ready to start</div>
+<p id="hint">Start a run to track its status here.</p>
+<div class="grid"><button id="pause">Pause</button><button id="resume">Resume</button><button id="go">Go</button><button id="nogo">No-go</button></div>
+<label for="points">Rerun from event</label>
+<div class="toolbar"><select id="points"><option>Complete a run first</option></select><button id="rerun">Rerun</button></div>
+<div class="grid"><button id="stop">Terminate</button><button id="purge">Purge</button></div>
+<p>Capture both event histories in the Dapr Dev Dashboard before purging.</p>
+</section>
+</div>
+<section>
+<div class="bar"><h2>Request history</h2><span class="meta">Automatic checks grouped</span></div>
+<div id="log"><p style="padding:10px 22px">Requests will appear here. All times are local.</p></div>
+<details><summary>Last workflow response</summary><pre id="output">No response yet.</pre></details>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const mission={missionId:'XMAS-26', stages:['fuel','align-gyros','warm-engines'],holdSeconds:30};
+const labels=['Fuel','Align gyros','Warm engines','Ignite'];
+let connected=false,busy=false,run=null,previous='',active=-1,completed=0;
+const current=()=>$('instances').value;
+const path=()=>'/launches/'+current();
+function controls(){
+ const s=run?.runtimeStatus, running=s==='RUNNING', waiting=running&&run.progress==='awaiting go-no-go';
+ const allow={start:connected,pause:running,resume:s==='SUSPENDED',go:waiting,nogo:waiting,
+ stop:running||s==='SUSPENDED'||s==='PENDING',purge:['COMPLETED','TERMINATED','FAILED'].includes(s),
+ rerun:s==='COMPLETED'&&!!run?.rerunPoints?.length};
+ for(const [id,ok] of Object.entries(allow))$(id).disabled=busy||!ok;
+ $('instances').disabled=busy||!current();$('points').disabled=busy||!allow.rerun;
+ $('health').textContent=connected?'●  Local API online':'Local API unavailable';
+ $('health').className=connected?'ok':'';
+}
+function render(){
+ const s=run?.runtimeStatus, progress=run?.progress||'', result=run?.output;
+ const index=[...mission.stages,'ignite'].indexOf(progress.split(' ').at(-1));
+ const waiting=progress==='awaiting go-no-go';
+ active=s==='RUNNING'&&progress.startsWith('running ')?index:-1;
+ completed=result?.stagesCompleted??(waiting?3:Math.max(index,0));
+ $('state').textContent=result?.status==='launched'?'Launched':result?.status==='scrubbed'?'Scrubbed':
+  ({SUSPENDED:'Paused',RUNNING:waiting?'Decision required':'Running',PENDING:'Pending',FAILED:'Failed',TERMINATED:'Terminated',COMPLETED:'Completed'})[s]||
+  (current()?'Fetching status':connected?'Ready to start':'Waiting for API');
+ $('state').className=s==='COMPLETED'?'good':'';
+ $('hint').textContent=result?.status?'Reported '+completed+' completed stages. Select a rerun point below.':
+   progress?progress.charAt(0).toUpperCase()+progress.slice(1):current()?'Checking this instance.':'Start a run to track its status here.';
+ $('output').textContent=run?JSON.stringify(run,null,2):'No instance selected.';
+ $('legend').textContent=run?completed+' / 4 stages complete':'Sequence plan';
+ $('points').replaceChildren();
+ const points=run?.rerunPoints||[];
+ for(const pt of points){
+  const option=new Option('#'+pt.eventId+' · '+(pt.stage||pt.waitFor||pt.kind),pt.eventId);
+  $('points').add(option);
+  if(pt.stage==='ignite')option.selected=true;
+ }
+ if(!points.length)$('points').add(new Option('No events available',''));
+ controls();draw();
+}
+function log(method,url,body,code,state){
+ const label=method+' '+url+(body?' '+JSON.stringify(body):'')+(state?' · '+state:'');
+ if(previous===label+' '+code)return;
+ const log=$('log');
+ if(!previous)log.replaceChildren();
+ previous=label+' '+code;
+ const row=document.createElement('div');row.className='row';
+ for(const [tag,value] of [['time',new Date().toLocaleTimeString('en-GB')],['span',label],['b',code]]){
+  const n=document.createElement(tag);n.textContent=value;if(code>=400)n.className='bad';row.append(n)
+ }
+ log.prepend(row);if(log.childElementCount>120)log.lastChild.remove();
+}
+async function request(method,url,body){
+ const res=await fetch(url,{method,cache:'no-store',signal:AbortSignal.timeout(12000),...(body?{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});
+ const data=await res.json();connected=true;
+ log(method,url,body,res.status,data.error||data.runtimeStatus&&[data.runtimeStatus,data.progress].filter(Boolean).join(' · '));
+ if(!res.ok)throw new Error(data.error||res.status);
+ return data;
+}
+let polling=false;
+async function refresh(){
+ if(polling||busy)return;
+ polling=true;
+ const id=current();
+ try{
+  if(!id){if(!connected){await request('GET','/healthz');render()}return}
+  const data=await request('GET',path());
+  if(current()===id&&!busy&&JSON.stringify(run)!==JSON.stringify(data)){run=data;render()}
+ }catch(e){if(id===current()&&!busy)failure(e)}
+ finally{polling=false;controls()}
+}
+function failure(e){
+ if(e.name==='TypeError'||e.name==='TimeoutError')connected=false;
+ $('notice').textContent=e.message;
+}
+async function act(action,data){
+ if(busy)return;
+ const del=action==='purge', start=action==='start', id=current();
+ if(del&&!confirm('Permanently remove '+id+' and its child history? Save your screenshots first.'))return;
+ if(action==='terminate'&&!confirm('Terminate '+id+'?'))return;
+ busy=true;$('notice').textContent='';controls();
+ try{
+  const response=await request(del?'DELETE':'POST',start?'/launches':path()+(del?'':'/'+action),data);
+  if(del){$('instances').selectedOptions[0].remove();if(!$('instances').length)$('instances').add(new Option('No sequence started',''));run=null}
+  if(start||action==='rerun'){
+   if(!current())$('instances').replaceChildren();
+   $('instances').add(new Option(response.instanceId+(start?'':' · rerun'),response.instanceId));
+   $('instances').value=response.instanceId;run=null;
+  }
+ }catch(e){failure(e)}
+ finally{busy=false;render();refresh()}
+}
+$('instances').onchange=()=>{run=null;$('notice').textContent='';render();refresh()};
+$('start').onclick=()=>act('start',mission);
+for(const action of ['pause','resume','purge'])$(action).onclick=()=>act(action);
+$('stop').onclick=()=>act('terminate');
+$('go').onclick=()=>act('go-no-go',{decision:'go'});
+$('nogo').onclick=()=>act('go-no-go',{decision:'no-go'});
+$('rerun').onclick=()=>act('rerun',{eventId:Number($('points').value)});
+
+// Orthographic projection. The stack's labels report workflow stages, never elapsed estimates.
+const canvas=$('stack'),ctx=canvas.getContext('2d');
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(2,devicePixelRatio);
+ if(!w||!h)return;
+ canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);
+ const yaw=(34+Number($('rot').value))*Math.PI/180,cs=Math.cos(yaw),sn=Math.sin(yaw);
+ const dx=w*.32,spacing=h*.223,radius=Math.min(w*.178,spacing*1.28);
+ function path(points,stroke,fill,width=1){
+  ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+  if(stroke){ctx.lineWidth=width;ctx.strokeStyle=stroke;ctx.stroke()}
+ }
+ const project=(x,y,z)=>[dx+radius*(x*cs-z*sn),y+radius*.32*(x*sn+z*cs)];
+ for(let i=-6;i<=6;i++){
+  path([project(i*.34,h*.89,-3),project(i*.34,h*.89,3)],'#7c8dff19');
+  path([project(-3,h*.89,i*.34),project(3,h*.89,i*.34)],'#7c8dff19');
+ }
+ const rows=labels.map((label,i)=> {
+  const done=i<completed,live=i===active;
+  const status=done?'Complete':live?'Running':run?.output?.status==='scrubbed'?'Skipped':
+   !run?'Planned':run.runtimeStatus==='TERMINATED'?'Stopped':run.runtimeStatus==='FAILED'?'Unfinished':
+   run.runtimeStatus==='SUSPENDED'?'Paused':i===3&&run.progress==='awaiting go-no-go'?'Awaiting decision':'Pending';
+  return {label,status,color:done?'#7af3d8':live?'#ffd391':'#ba9eff'};
+ });
+ canvas.setAttribute('aria-label',rows.map(r=>r.label+' '+r.status).join(', '));
+ for(let i=0;i<4;i++){
+  const {color,label,status}=rows[i],y=h*.155+i*spacing;
+  const ring=(r,z)=>[[-r,-r],[r,-r],[r,r],[-r,r]].map(([a,b])=>project(a,y+z,b));
+  const top=ring(1,0),base=ring(1,radius*.11);
+  if(i)path([[dx,y-spacing],[dx,y]],color+'b0',null,2);
+  for(let j=0;j<4;j++){
+   const k=(j+1)%4;
+   if((top[j][1]+top[k][1])/2>=y)
+    path([top[j],top[k],base[k],base[j]],color+'ab',color+'44');
+  }
+  const sheen=ctx.createLinearGradient(dx-radius,y,dx+radius,y);
+  sheen.addColorStop(0,color+'69');sheen.addColorStop(.65,color+'29');sheen.addColorStop(1,color+'8c');
+  path([...top,top[0]],color,sheen,1.25);
+  for(let g=-4;g<=4;g++){
+   path([project(g/5,y,-1),project(g/5,y,1)],color+'44');
+   path([project(-1,y,g/5),project(1,y,g/5)],color+'44');
+  }
+  const orb=ctx.createRadialGradient(dx,y,0,dx,y,radius*.53);
+  orb.addColorStop(0,color+'ea');orb.addColorStop(.24,color+'77');orb.addColorStop(1,color+'00');
+  ctx.fillStyle=orb;ctx.fillRect(dx-radius,y-radius,2*radius,2*radius);
+  ctx.beginPath();ctx.ellipse(dx,y,.39*radius,.124*radius,0,0,Math.PI*2);ctx.strokeStyle=color;ctx.stroke();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(dx,y,Math.max(3,radius*.046),0,Math.PI*2);ctx.fill();
+  const start=w*.61;
+  path([[dx+radius*.45,y],[start-22,y],[start-10,y-10]],color+'a0');
+  ctx.fillStyle=color;ctx.font='600 '+(w<460?11:12)+'px monospace';
+  ctx.fillText('0'+(i+1),w*.045,y+4);
+  ctx.fillStyle='#f5f6ff';ctx.font='600 '+(w<460?15:19)+'px system-ui';
+  ctx.fillText(label,start,y-1,w-start-8);
+  ctx.fillStyle=color;ctx.font=(w<460?12:14)+'px system-ui';ctx.fillText(status,start,y+19,w-start-8);
+ }
+}
+let last;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=e.clientX};
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){ $('rot').value=Number($('rot').value)+e.clientX-last;last=e.clientX;draw() }};
+$('rot').oninput=draw;
+new ResizeObserver(draw).observe($('plot'));
+render();refresh();setInterval(()=>{if(!['TERMINATED','COMPLETED','FAILED'].includes(run?.runtimeStatus))refresh()},1750);
+</script>
+</html>
