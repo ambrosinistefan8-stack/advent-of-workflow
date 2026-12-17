@@ -1,0 +1,99 @@
+{
+  "instanceId": "route-v2-52970ce44b83",
+  "workflow": "route-v2",
+  "status": "COMPLETED",
+  "airspaceAttempts": 2,
+  "history": [
+    {
+      "at": "2026-12-17T20:53:59.461888700Z",
+      "event": "workflowStarted"
+    },
+    {
+      "at": "2026-12-17T20:53:59.458746Z",
+      "event": "executionStarted",
+      "name": "route-v2"
+    },
+    {
+      "at": "2026-12-17T20:53:59.463805800Z",
+      "event": "timerCreated",
+      "waitFor": "dispatch"
+    },
+    {
+      "at": "2026-12-17T20:53:59.474707500Z",
+      "event": "workflowStarted"
+    },
+    {
+      "at": "2026-12-17T20:53:59.471970400Z",
+      "event": "eventRaised",
+      "name": "dispatch"
+    },
+    {
+      "at": "2026-12-17T20:53:59.476263800Z",
+      "event": "childWorkflowInstanceCreated",
+      "name": "region-flight"
+    },
+    {
+      "at": "2026-12-17T20:53:59.489680200Z",
+      "event": "workflowStarted"
+    },
+    {
+      "at": "2026-12-17T20:53:59.487446500Z",
+      "event": "childWorkflowInstanceCompleted"
+    },
+    {
+      "at": "2026-12-17T20:53:59.491762900Z",
+      "event": "childWorkflowInstanceCreated",
+      "name": "region-flight"
+    },
+    {
+      "at": "2026-12-17T20:53:59.500452800Z",
+      "event": "workflowStarted"
+    },
+    {
+      "at": "2026-12-17T20:53:59.498881500Z",
+      "event": "childWorkflowInstanceCompleted"
+    },
+    {
+      "at": "2026-12-17T20:53:59.501494300Z",
+      "event": "taskScheduled",
+      "name": "check-airspace"
+    },
+    {
+      "at": "2026-12-17T20:53:59.524364600Z",
+      "event": "workflowStarted"
+    },
+    {
+      "at": "2026-12-17T20:53:59.521630700Z",
+      "event": "taskFailed"
+    },
+    {
+      "at": "2026-12-17T20:53:59.525887200Z",
+      "event": "timerCreated"
+    },
+    {
+      "at": "2026-12-17T20:54:01.524913400Z",
+      "event": "workflowStarted"
+    },
+    {
+      "at": "2026-12-17T20:54:01.524913400Z",
+      "event": "timerFired"
+    },
+    {
+      "at": "2026-12-17T20:54:01.527167500Z",
+      "event": "taskScheduled",
+      "name": "check-airspace"
+    },
+    {
+      "at": "2026-12-17T20:54:01.534579400Z",
+      "event": "workflowStarted"
+    },
+    {
+      "at": "2026-12-17T20:54:01.533027800Z",
+      "event": "taskCompleted"
+    },
+    {
+      "at": "2026-12-17T20:54:01.535978500Z",
+      "event": "executionCompleted"
+    }
+  ]
+}

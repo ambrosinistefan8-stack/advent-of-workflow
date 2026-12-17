@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-17T20:53:51.621+00:00",
+  "instanceId": "route-v1-f62e1d7e6dd7",
+  "workflow": "route-v1",
+  "status": "awaiting dispatch",
+  "history": [
+    {
+      "at": "2026-12-17T20:53:51.614329800Z",
+      "event": "workflowStarted"
+    },
+    {
+      "at": "2026-12-17T20:53:51.610721700Z",
+      "event": "executionStarted",
+      "name": "route-v1"
+    },
+    {
+      "at": "2026-12-17T20:53:51.616529600Z",
+      "event": "timerCreated",
+      "waitFor": "dispatch"
+    }
+  ]
+}

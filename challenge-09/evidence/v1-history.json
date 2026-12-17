@@ -1,0 +1,61 @@
+{
+  "instanceId": "route-v1-f62e1d7e6dd7",
+  "workflow": "route-v1",
+  "status": "COMPLETED",
+  "airspaceAttempts": 0,
+  "history": [
+    {
+      "at": "2026-12-17T20:53:51.614329800Z",
+      "event": "workflowStarted"
+    },
+    {
+      "at": "2026-12-17T20:53:51.610721700Z",
+      "event": "executionStarted",
+      "name": "route-v1"
+    },
+    {
+      "at": "2026-12-17T20:53:51.616529600Z",
+      "event": "timerCreated",
+      "waitFor": "dispatch"
+    },
+    {
+      "at": "2026-12-17T20:53:59.470556Z",
+      "event": "workflowStarted"
+    },
+    {
+      "at": "2026-12-17T20:53:59.469013900Z",
+      "event": "eventRaised",
+      "name": "dispatch"
+    },
+    {
+      "at": "2026-12-17T20:53:59.473111600Z",
+      "event": "taskScheduled",
+      "name": "plan-region"
+    },
+    {
+      "at": "2026-12-17T20:53:59.479457900Z",
+      "event": "workflowStarted"
+    },
+    {
+      "at": "2026-12-17T20:53:59.477303300Z",
+      "event": "taskCompleted"
+    },
+    {
+      "at": "2026-12-17T20:53:59.480509600Z",
+      "event": "taskScheduled",
+      "name": "plan-region"
+    },
+    {
+      "at": "2026-12-17T20:53:59.484170700Z",
+      "event": "workflowStarted"
+    },
+    {
+      "at": "2026-12-17T20:53:59.482597800Z",
+      "event": "taskCompleted"
+    },
+    {
+      "at": "2026-12-17T20:53:59.485219600Z",
+      "event": "executionCompleted"
+    }
+  ]
+}
